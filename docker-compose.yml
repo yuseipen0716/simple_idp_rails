@@ -10,7 +10,7 @@ services:
       - ".:/app"
       - gem_cache:/usr/local/bundle
     ports:
-      - "3001:3001"
+      - "13001:3001"
     environment:
       - RAILS_ENV=development
     stdin_open: true

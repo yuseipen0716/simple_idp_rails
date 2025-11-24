@@ -1,7 +1,7 @@
 # SAML IdP Configuration
 SamlIdp.configure do |config|
   # Base SAML location
-  config.base_saml_location = "http://localhost:3001/saml"
+  config.base_saml_location = "http://localhost:13001/saml"
 
   # X.509 certificate and private key
   config.x509_certificate = File.read(Rails.root.join("config", "certs", "idp_certificate.pem"))
@@ -9,7 +9,7 @@ SamlIdp.configure do |config|
 
   # Organization information
   config.organization_name = "Simple IdP"
-  config.organization_url = "http://localhost:3001"
+  config.organization_url = "http://localhost:13001"
 
   # Technical contact
   config.technical_contact.company = "Simple IdP"
