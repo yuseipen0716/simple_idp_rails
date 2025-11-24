@@ -6,7 +6,14 @@ class SessionsController < ApplicationController
     user = User.find_by(email: params[:email])
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: "ログインしました"
+
+      # SAMLリクエストが保存されている場合はSAML認証フローに戻る
+      if session[:saml_request_params].present?
+        saml_params = session.delete(:saml_request_params)
+        redirect_to saml_auth_path(saml_params), allow_other_host: false
+      else
+        redirect_to root_path, notice: "ログインしました"
+      end
     else
       flash.now[:alert] = "メールアドレスまたはパスワードが正しくありません"
       render :new, status: :unprocessable_entity

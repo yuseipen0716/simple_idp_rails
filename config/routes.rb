@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # SAML IdP endpoints
+  get "saml/metadata", to: "saml#metadata"
+  get "saml/auth", to: "saml#create"
+  post "saml/auth", to: "saml#create"
+
   # User registration
   get "users/sign_up", to: "users#new", as: "sign_up"
   post "users/sign_up", to: "users#create"
