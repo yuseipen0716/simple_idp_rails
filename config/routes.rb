@@ -1,11 +1,15 @@
 Rails.application.routes.draw do
-  resources :users, only: [ :new, :create ]
+  # User registration
+  get "users/sign_up", to: "users#new", as: "sign_up"
+  post "users/sign_up", to: "users#create"
 
-  get "login", to: "sessions#new"
-  post "login", to: "sessions#create"
-  delete "logout", to: "sessions#destroy"
+  # Session management
+  get "users/sign_in", to: "sessions#new", as: "sign_in"
+  post "users/sign_in", to: "sessions#create"
+  delete "users/sign_out", to: "sessions#destroy", as: "sign_out"
 
-  root "sessions#new"
+  # Home
+  root "home#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

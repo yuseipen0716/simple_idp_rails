@@ -16,7 +16,7 @@ class ApplicationController < ActionController::Base
 
   def require_login
     unless logged_in?
-      redirect_to login_path, alert: "ログインが必要です"
+      redirect_to sign_in_path, alert: "ログインが必要です"
     end
   end
 end

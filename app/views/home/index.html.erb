@@ -1,0 +1,12 @@
+<div class="container">
+  <h1>ホーム</h1>
+
+  <div class="user-info">
+    <p><strong>ログイン中</strong></p>
+    <p>メールアドレス: <%= current_user.email %></p>
+  </div>
+
+  <div class="actions">
+    <%= button_to "ログアウト", sign_out_path, method: :delete %>
+  </div>
+</div>

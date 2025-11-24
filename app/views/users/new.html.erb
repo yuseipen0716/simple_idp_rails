@@ -1,7 +1,7 @@
 <div class="container">
   <h1>ユーザー登録</h1>
 
-  <%= form_with model: @user, url: users_path, local: true do |f| %>
+  <%= form_with model: @user, url: sign_up_path, local: true do |f| %>
     <% if @user.errors.any? %>
       <div class="error-messages">
         <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
@@ -34,6 +34,6 @@
   <% end %>
 
   <p>
-    既にアカウントをお持ちですか？ <%= link_to "ログイン", login_path %>
+    既にアカウントをお持ちですか？ <%= link_to "ログイン", sign_in_path %>
   </p>
 </div>
