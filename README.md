@@ -234,10 +234,6 @@ docker compose exec web rails db:reset
 5. **セッション管理**: セッションタイムアウトの適切な設定
 6. **ログ監視**: 不正アクセスの検知
 
-## ライセンス
-
-MIT License
-
 ## 参考資料
 
 - [SAML 2.0 Specification](https://docs.oasis-open.org/security/saml/v2.0/)
