@@ -1,7 +1,7 @@
 # SAML IdP Configuration
 SamlIdp.configure do |config|
-  # Base SAML location
-  config.base_saml_location = "http://localhost:13001/saml"
+  # Base SAML location (これがIssuer/Entity IDとして使用される)
+  config.base_saml_location = "http://localhost:13001/saml/metadata"
 
   # X.509 certificate and private key
   config.x509_certificate = File.read(Rails.root.join("config", "certs", "idp_certificate.pem"))

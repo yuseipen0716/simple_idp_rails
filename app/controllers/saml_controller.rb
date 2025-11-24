@@ -1,6 +1,9 @@
 class SamlController < ApplicationController
+  include SamlIdp::Controller
+
   # CSRF保護を無効化（SAMLリクエストはPOSTで来るため）
   skip_before_action :verify_authenticity_token
+  before_action :validate_saml_request, only: [:create]
 
   def metadata
     # IdPメタデータXMLを生成して返す
@@ -19,46 +22,28 @@ class SamlController < ApplicationController
     end
 
     # ログイン済みの場合はSAMLレスポンスを生成
-    saml_response = build_saml_response(current_user)
-    render_saml_response(saml_response)
+    # ACS URLをDBから取得して、optsとして渡す
+    sp = ServiceProvider.find_by(issuer: saml_request.issuer)
+    acs_url = sp&.acs_url || saml_request.acs_url
+
+    @saml_response = idp_make_saml_response(current_user, acs_url: acs_url)
+    @acs_url = acs_url
+    @relay_state = params[:RelayState]
+
+    render template: "saml/post_response", layout: false
   end
 
   private
 
-  def build_saml_response(principal)
-    # SAMLレスポンスの構築
-    response_id = SecureRandom.uuid
-    reference_id = SecureRandom.uuid
-    audience_uri = saml_request&.issuer || "default-sp"
-    acs_url = saml_request&.acs_url || params[:RelayState]
-
-    SamlIdp::ResponseBuilder.new(
-      response_id,
-      principal.email, # NameID
-      audience_uri,
-      acs_url,
-      saml_request_id,
-      acs_url
-    )
+  # ユーザー認証を処理するメソッド（SamlIdp::Controllerが呼び出す）
+  def idp_authenticate(email, password)
+    # このメソッドは通常のログインフローでは使用されないが、
+    # SamlIdp::Controllerが期待するため定義
+    User.find_by(email: email)&.authenticate(password)
   end
 
-  def render_saml_response(response_builder)
-    # SAMLレスポンスをエンコードしてHTMLで返す
-    response_xml = response_builder.encoded
-
-    render template: "saml_idp/shared/saml_post", layout: false, locals: {
-      saml_acs_url: response_builder.acs_url,
-      saml_response: response_xml
-    }
-  end
-
-  def saml_request
-    @saml_request ||= if params[:SAMLRequest].present?
-      SamlIdp::Request.from_deflated_request(params[:SAMLRequest])
-    end
-  end
-
-  def saml_request_id
-    saml_request&.request_id
+  # SAMLレスポンスを生成
+  def idp_make_saml_response(user, opts = {})
+    encode_response(user, opts)
   end
 end

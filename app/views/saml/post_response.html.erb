@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SAML SSO</title>
+  <meta charset="utf-8">
+</head>
+<body>
+  <noscript>
+    <p>
+      <strong>注意:</strong> JavaScriptが無効になっているため、自動的にリダイレクトできません。
+      下のボタンをクリックしてログインを完了してください。
+    </p>
+  </noscript>
+
+  <form id="saml-response-form" method="post" action="<%= @acs_url %>">
+    <input type="hidden" name="SAMLResponse" value="<%= @saml_response %>" />
+    <% if @relay_state.present? %>
+      <input type="hidden" name="RelayState" value="<%= @relay_state %>" />
+    <% end %>
+    <noscript>
+      <button type="submit">ログインを完了する</button>
+    </noscript>
+  </form>
+
+  <script type="text/javascript">
+    document.getElementById('saml-response-form').submit();
+  </script>
+</body>
+</html>
