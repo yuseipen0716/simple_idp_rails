@@ -1,0 +1,39 @@
+<div class="container">
+  <h1>SP管理</h1>
+
+  <p><%= link_to "新規SP登録", new_service_provider_path %></p>
+
+  <% if @service_providers.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>名前</th>
+          <th>イシュア</th>
+          <th>ログインレシーバ (ACS URL)</th>
+          <th>ログアウトURL (SLO URL)</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @service_providers.each do |sp| %>
+          <tr>
+            <td><%= sp.name %></td>
+            <td><%= sp.issuer %></td>
+            <td><%= sp.acs_url %></td>
+            <td><%= sp.slo_url %></td>
+            <td>
+              <%= link_to "編集", edit_service_provider_path(sp) %>
+              <%= button_to "削除", service_provider_path(sp), method: :delete, data: { confirm: "本当に削除しますか？" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>登録されているSPはありません。</p>
+  <% end %>
+
+  <div class="actions">
+    <%= link_to "← ホームに戻る", root_path %>
+  </div>
+</div>

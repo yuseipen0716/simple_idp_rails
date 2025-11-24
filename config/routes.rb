@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # SAML設定管理
+  resources :service_providers
+  get "idp_info", to: "idp_info#index"
+  get "idp_info/certificate", to: "idp_info#download_certificate", as: "download_certificate"
+
   # SAML IdP endpoints
   get "saml/metadata", to: "saml#metadata"
   get "saml/auth", to: "saml#create"

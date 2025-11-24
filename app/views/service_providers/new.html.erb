@@ -1,0 +1,50 @@
+<div class="container">
+  <h1>新規SP登録</h1>
+
+  <%= form_with model: @service_provider, url: service_providers_path, local: true do |f| %>
+    <% if @service_provider.errors.any? %>
+      <div class="error-messages">
+        <h2><%= pluralize(@service_provider.errors.count, "error") %> prohibited this SP from being saved:</h2>
+        <ul>
+          <% @service_provider.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :name, "SP名" %>
+      <%= f.text_field :name, required: true, placeholder: "例: My Application" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :issuer, "イシュア（Entity ID）" %>
+      <%= f.text_field :issuer, required: true, placeholder: "例: http://localhost:3000/users/sign_in" %>
+      <small>SPから提供される情報です</small>
+    </div>
+
+    <div class="field">
+      <%= f.label :acs_url, "ログインレシーバ（ACS URL）" %>
+      <%= f.text_field :acs_url, required: true, placeholder: "例: http://localhost:3000/users/saml" %>
+      <small>SAMLレスポンスを送信するURL</small>
+    </div>
+
+    <div class="field">
+      <%= f.label :slo_url, "ログアウトURL（SLO URL）" %>
+      <%= f.text_field :slo_url, placeholder: "例: http://localhost:3000/users/sign_out" %>
+      <small>オプション</small>
+    </div>
+
+    <div class="field">
+      <%= f.label :metadata_url, "メタデータURL" %>
+      <%= f.text_field :metadata_url, placeholder: "例: http://localhost:3000/saml/metadata" %>
+      <small>オプション：SP側のメタデータURL</small>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "登録" %>
+      <%= link_to "キャンセル", service_providers_path %>
+    </div>
+  <% end %>
+</div>

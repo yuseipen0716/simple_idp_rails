@@ -6,6 +6,14 @@
     <p>メールアドレス: <%= current_user.email %></p>
   </div>
 
+  <div class="saml-settings">
+    <h2>SAML設定</h2>
+    <ul>
+      <li><%= link_to "IdP情報", idp_info_path %></li>
+      <li><%= link_to "SP管理", service_providers_path %></li>
+    </ul>
+  </div>
+
   <div class="actions">
     <%= button_to "ログアウト", sign_out_path, method: :delete %>
   </div>
